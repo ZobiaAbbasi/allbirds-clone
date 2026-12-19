@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Bag | Allbirds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F5F5F0] text-gray-900 font-sans antialiased flex flex-col min-h-screen overflow-x-hidden">
+
+  <!-- Promo Top Banner -->
+  <div class="bg-black text-white text-[11px] font-bold text-center py-2 uppercase tracking-wider px-4">
+    Free ground shipping on orders over $100
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="text-xl sm:text-2xl font-serif font-bold italic tracking-tight whitespace-nowrap">allbirds</a>
+
+      <nav class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-wider">
+        <a href="product.html" class="hover:text-gray-500">New Arrivals</a>
+        <a href="product.html" class="hover:text-gray-500">Shop All</a>
+        <a href="men.html" class="hover:text-gray-500">Men</a>
+        <a href="women.html" class="hover:text-gray-500">Women</a>
+      </nav>
+
+      <a href="product.html" class="text-xs font-bold uppercase tracking-wider underline hover:text-gray-600 whitespace-nowrap">
+        Continue Shopping
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 flex-grow w-full">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 sm:mb-8">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-serif font-bold">Your Shopping Bag</h1>
+        <p id="bag-subtitle" class="text-xs sm:text-sm text-gray-600 mt-1">Review your selected shoes before checkout.</p>
+      </div>
+      <button id="clear-bag-btn" type="button" class="text-xs font-bold uppercase underline text-gray-600 hover:text-black cursor-pointer self-start sm:self-auto">
+        Clear Bag
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+      <!-- Cart Items (8 Cols) -->
+      <div id="cart-items-container" class="lg:col-span-8 space-y-4"></div>
+
+      <!-- Order Summary (4 Cols) -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-sm lg:sticky lg:top-20">
+        <h2 class="text-sm font-bold uppercase tracking-wider border-b pb-3">Order Summary</h2>
+
+        <div class="space-y-2.5 text-xs sm:text-sm mt-4">
+          <div class="flex justify-between">
+            <span class="text-gray-600">Subtotal</span>
+            <span id="summary-subtotal" class="font-bold">$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Estimated Shipping</span>
+            <span id="summary-shipping" class="font-bold">FREE</span>
+          </div>
+          <div class="flex justify-between pt-3 border-t text-base font-bold">
+            <span>Total</span>
+            <span id="summary-total">$0.00</span>
+          </div>
+        </div>
+
+        <p id="free-shipping-msg" class="text-[11px] text-gray-600 bg-[#F5F5F0] rounded-lg p-3 mt-4">
+          Add $100.00 more for free ground shipping.
+        </p>
+
+        <button id="checkout-btn" type="button" class="w-full bg-black text-white py-4 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-stone-800 transition mt-5 cursor-pointer">
+          Proceed to Checkout
+        </button>
+        <p id="checkout-status" class="text-xs font-medium text-emerald-700 mt-3 hidden"></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-[#1C1C1C] text-stone-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; AB DNAM LLC 2026. All Rights Reserved.</p>
+      <p>30-day comfort trial &amp; easy exchanges</p>
+    </div>
+  </footer>
+
+  <!-- MVC Frontend API Client & Page Logic -->
+  <script src="../js/api.js"></script>
+  <script>
+    const STORAGE_KEY = "allbirds_cart_items";
+    const FREE_SHIPPING_THRESHOLD = 100;
+    const STANDARD_SHIPPING_FEE = 8;
+
+    const itemsContainer = document.getElementById("cart-items-container");
+    const bagSubtitle = document.getElementById("bag-subtitle");
+    const subtotalEl = document.getElementById("summary-subtotal");
+    const shippingEl = document.getElementById("summary-shipping");
+    const totalEl = document.getElementById("summary-total");
+    const shippingMsgEl = document.getElementById("free-shipping-msg");
+    const checkoutStatusEl = document.getElementById("checkout-status");
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function formatMoney(amount) {
+      return `$${Number(amount || 0).toFixed(2)}`;
+    }
+
+    function updateSummary(items) {
+      const totalQty = items.reduce((sum, item) => sum + (item.qty || 1), 0);
+      const subtotal = items.reduce((sum, item) => sum + (Number(item.price) || 0) * (item.qty || 1), 0);
+
+      bagSubtitle.textContent =
+        totalQty === 0
+          ? "Your bag is currently empty."
+          : `You have ${totalQty} ${totalQty === 1 ? "item" : "items"} in your bag.`;
+
+      const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+      const total = subtotal + shipping;
+
+      subtotalEl.textContent = formatMoney(subtotal);
+      shippingEl.textContent = subtotal === 0 ? "$0.00" : shipping === 0 ? "FREE" : formatMoney(shipping);
+      totalEl.textContent = formatMoney(total);
+
+      if (subtotal === 0) {
+        shippingMsgEl.textContent = "Add shoes to your bag to get started.";
+      } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        shippingMsgEl.textContent = "You unlocked free ground shipping!";
+      } else {
+        const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+        shippingMsgEl.textContent = `Add ${formatMoney(remaining)} more for free ground shipping.`;
+      }
+    }
+
+    function renderCart() {
+      const items = loadCart();
+      updateSummary(items);
+
+      if (items.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 sm:p-10 text-center border border-gray-200">
+            <p class="font-serif font-bold text-xl">Your bag is empty</p>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">Explore our everyday shoes and add your favorite pair.</p>
+            <a href="product.html" class="inline-block mt-5 bg-black text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full hover:bg-stone-800 transition">
+              Shop Shoes
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = items
+        .map(
+          (item, index) => `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h3 class="font-bold uppercase text-sm tracking-wide truncate">${item.name || "Allbirds Shoe"}</h3>
+              <p class="text-xs text-gray-600 mt-1">
+                Color: <span class="font-medium text-gray-900">${item.color || "Standard"}</span>
+                ${item.size ? `&bull; Size: <span class="font-medium text-gray-900">${item.size}</span>` : ""}
+              </p>
+              <p class="font-bold text-sm mt-2">${formatMoney((item.price || 0) * (item.qty || 1))}</p>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+              <div class="inline-flex items-center border border-gray-300 rounded-full px-2 py-1">
+                <button type="button" data-idx="${index}" data-action="dec" aria-label="Decrease quantity" class="qty-btn w-7 h-7 flex items-center justify-center text-xs font-bold cursor-pointer hover:bg-stone-100 rounded-full">&minus;</button>
+                <span class="px-3 text-xs font-bold">${item.qty || 1}</span>
+                <button type="button" data-idx="${index}" data-action="inc" aria-label="Increase quantity" class="qty-btn w-7 h-7 flex items-center justify-center text-xs font-bold cursor-pointer hover:bg-stone-100 rounded-full">+</button>
+              </div>
+
+              <button type="button" data-idx="${index}" aria-label="Remove item" class="remove-btn text-xs text-gray-500 hover:text-rose-600 cursor-pointer p-1">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".qty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const action = btn.dataset.action;
+          const current = loadCart();
+          if (!current[idx]) return;
+
+          if (action === "inc") {
+            current[idx].qty = (current[idx].qty || 1) + 1;
+          } else if (action === "dec") {
+            const nextQty = (current[idx].qty || 1) - 1;
+            if (nextQty <= 0) {
+              current.splice(idx, 1);
+            } else {
+              current[idx].qty = nextQty;
+            }
+          }
+          saveCart(current);
+          renderCart();
+        });
+      });
+
+      document.querySelectorAll(".remove-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const current = loadCart();
+          current.splice(idx, 1);
+          saveCart(current);
+          renderCart();
+        });
+      });
+    }
+
+    document.getElementById("clear-bag-btn").addEventListener("click", () => {
+      saveCart([]);
+      checkoutStatusEl.classList.add("hidden");
+      renderCart();
+    });
+
+    document.getElementById("checkout-btn").addEventListener("click", async () => {
+      const items = loadCart();
+      checkoutStatusEl.classList.remove("hidden");
+      if (items.length === 0) {
+        checkoutStatusEl.textContent = "Your bag is empty. Add an item first.";
+        checkoutStatusEl.className = "text-xs font-medium text-rose-600 mt-3";
+        return;
+      }
+
+      if (typeof sendCartToBackend === "function") {
+        try {
+          await sendCartToBackend({ items, checkout: true });
+          checkoutStatusEl.textContent = "Bag synced with backend! Ready for order confirmation.";
+          checkoutStatusEl.className = "text-xs font-medium text-emerald-700 mt-3";
+          return;
+        } catch {
+          checkoutStatusEl.textContent = "Order summary ready locally (backend offline).";
+          checkoutStatusEl.className = "text-xs font-medium text-amber-600 mt-3";
+          return;
+        }
+      }
+
+      checkoutStatusEl.textContent = "Order summary ready! Connect your backend checkout route when ready.";
+      checkoutStatusEl.className = "text-xs font-medium text-emerald-700 mt-3";
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

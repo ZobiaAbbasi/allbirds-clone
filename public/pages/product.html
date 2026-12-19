@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoes Collection | Allbirds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F5F5F0] text-gray-900 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Top Bar -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="text-xl sm:text-2xl font-serif font-bold italic tracking-tight whitespace-nowrap">allbirds</a>
+
+      <nav class="hidden md:flex items-center space-x-8 text-xs font-bold uppercase tracking-wider">
+        <a href="index.html" class="hover:text-gray-500">Home</a>
+        <a href="product.html" class="text-black border-b-2 border-black pb-1">Shoes</a>
+        <a href="men.html" class="hover:text-gray-500">Men</a>
+        <a href="women.html" class="hover:text-gray-500">Women</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="cart.html" id="bag-pill" class="text-xs font-bold bg-[#ECE8E1] hover:bg-stone-300 transition px-3 py-1.5 rounded-full whitespace-nowrap">
+          Bag: <span id="bag-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex-grow w-full">
+
+    <!-- Pure Tailwind Checkbox Toggle Section -->
+    <div class="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200 shadow-sm mb-6 sm:mb-8">
+      <input type="checkbox" id="my-switch" class="peer/menu hidden" checked />
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="bg-[#ECE8E1] text-gray-800 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+            Allbirds Footwear Lineup
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-serif font-bold mt-2">Shoes Collection</h1>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">
+            Everyday runners, slip-ons, slides, and weather-ready mids made with natural materials.
+          </p>
+        </div>
+
+        <label for="my-switch" class="bg-black text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full cursor-pointer hover:bg-stone-800 transition self-start sm:self-auto select-none shrink-0">
+          Toggle Collection Drawer
+        </label>
+      </div>
+
+      <div class="hidden peer-checked/menu:block mt-5 pt-5 border-t border-gray-100">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div id="category-tabs" class="flex flex-wrap gap-2">
+            <button type="button" data-category="All" class="cat-btn bg-black text-white text-xs font-bold uppercase px-4 py-2 rounded-full cursor-pointer">All</button>
+            <button type="button" data-category="Runners" class="cat-btn bg-[#ECE8E1] text-gray-800 text-xs font-bold uppercase px-4 py-2 rounded-full hover:bg-stone-300 transition cursor-pointer">Runners</button>
+            <button type="button" data-category="Slip-Ons" class="cat-btn bg-[#ECE8E1] text-gray-800 text-xs font-bold uppercase px-4 py-2 rounded-full hover:bg-stone-300 transition cursor-pointer">Slip-Ons & Slides</button>
+            <button type="button" data-category="Waterproof" class="cat-btn bg-[#ECE8E1] text-gray-800 text-xs font-bold uppercase px-4 py-2 rounded-full hover:bg-stone-300 transition cursor-pointer">Waterproof & Mid</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+            <input id="shoe-search" type="search" placeholder="Search shoe name or color..." class="bg-[#F5F5F0] border border-gray-300 rounded-full px-4 py-2 text-xs sm:w-60 focus:outline-none focus:ring-2 focus:ring-black" />
+            <select id="shoe-sort" class="bg-[#F5F5F0] border border-gray-300 rounded-full px-4 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-black cursor-pointer">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+        <p id="collection-count-text" class="text-xs text-gray-500 mt-3">Showing 12 shoes</p>
+      </div>
+    </div>
+
+    <!-- Shoes Collection Grid -->
+    <div id="shoes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+  </main>
+
+  <footer class="bg-[#1C1C1C] text-stone-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; AB DNAM LLC 2026. All Rights Reserved.</p>
+      <p>Free ground shipping on orders over $100</p>
+    </div>
+  </footer>
+
+  <!-- MVC Frontend API Client & Page Logic -->
+  <script src="../js/api.js"></script>
+  <script>
+    const STORAGE_KEYS = {
+      cart: "allbirds_cart_items"
+    };
+
+    const SHOES_COLLECTION = [
+      { id: "dasher-anthracite", name: "Men's Dasher NZ", color: "Anthracite", price: 140, category: "Runners", badge: "NEW", badgeStyle: "bg-white text-gray-900", url: "product-dasher-red.html", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=60", swatches: ["#7f1d1d", "#292524", "#e7e5e4"] },
+      { id: "dasher-black", name: "Men's Dasher NZ", color: "Natural Black", price: 140, category: "Runners", badge: "NEW", badgeStyle: "bg-white text-gray-900", url: "product-dasher-black.html", image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&auto=format&fit=crop&q=60", swatches: ["#1c1917", "#57534e", "#d6d3d1"] },
+      { id: "tree-runner-white", name: "Men's Tree Runner NZ", color: "Natural White", price: 100, category: "Runners", badge: "BESTSELLER", badgeStyle: "bg-white text-gray-900", url: "product-runner-white.html", image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&auto=format&fit=crop&q=60", swatches: ["#f5f5f4", "#a8a29e", "#1c1917"] },
+      { id: "tree-runner-ochre", name: "Men's Tree Runner NZ", color: "Ochre", price: 100, category: "Runners", badge: "NEW COLOR", badgeStyle: "bg-white text-gray-900", url: "product-runner-ochre.html", image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&auto=format&fit=crop&q=60", swatches: ["#ca8a04", "#78350f", "#e7e5e4"] },
+      { id: "runner-slipon-mushroom", name: "Men's Runner NZ Slip On", color: "Mushroom", price: 105, category: "Slip-Ons", badge: "", badgeStyle: "", url: "product-runner-slipon.html", image: "https://plus.unsplash.com/premium_photo-1663100769321-9eb8fe5a8e6b?w=800&auto=format&fit=crop&q=60", swatches: ["#a8a29e", "#991b1b", "#1c1917"] },
+      { id: "allbirds-slide-mushroom", name: "Men's Allbirds Slide", color: "Mushroom", price: 55, category: "Slip-Ons", badge: "NEW", badgeStyle: "bg-white text-gray-900", url: "product-slide.html", image: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=600&auto=format&fit=crop&q=60", swatches: ["#a8a29e", "#1c1917", "#f5f5f4"] },
+      { id: "wool-runner-mid-black", name: "Men's Wool Runner NZ Mid", color: "Natural Black", price: 145, category: "Waterproof", badge: "WATERPROOF", badgeStyle: "bg-stone-200 text-gray-900", url: "product-wool-mid.html", image: "https://images.unsplash.com/photo-1520256862855-398228c41684?w=600&auto=format&fit=crop&q=60", swatches: ["#1c1917", "#44403c", "#991b1b"] },
+      { id: "tree-dasher-relay-blue", name: "Men's Tree Dasher Relay", color: "Hanami Blue", price: 135, category: "Runners", badge: "FINAL FEW", badgeStyle: "bg-[#E8DFC9] text-gray-900", url: "product-dasher-relay.html", image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&auto=format&fit=crop&q=60", swatches: ["#0284c7", "#e2e8f0", "#1c1917"] },
+      { id: "cruiser-slipon-auburn", name: "Women's Cruiser Slip On Canvas", color: "Auburn", price: 110, category: "Slip-Ons", badge: "NEW", badgeStyle: "bg-white text-gray-900", url: "product-runner-slipon.html", image: "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=600&auto=format&fit=crop&q=60", swatches: ["#991b1b", "#f5f5f4", "#292524"] },
+      { id: "tree-glider-mist", name: "Women's Tree Glider", color: "Mist", price: 130, category: "Runners", badge: "", badgeStyle: "", url: "product-runner-white.html", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=60", swatches: ["#cbd5e1", "#f8fafc", "#334155"] },
+      { id: "mizzle-runner-bark", name: "Men's Wool Runner Mizzle", color: "Bark", price: 145, category: "Waterproof", badge: "WATERPROOF", badgeStyle: "bg-stone-200 text-gray-900", url: "product-wool-mid.html", image: "https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=600&auto=format&fit=crop&q=60", swatches: ["#451a03", "#1c1917", "#a8a29e"] },
+      { id: "lounger-lift-cream", name: "Women's Tree Lounger Lift", color: "Cream", price: 115, category: "Slip-Ons", badge: "POPULAR", badgeStyle: "bg-white text-gray-900", url: "product-slide.html", image: "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=600&auto=format&fit=crop&q=60", swatches: ["#fef3c7", "#d6d3d1", "#1c1917"] }
+    ];
+
+    const state = {
+      items: [...SHOES_COLLECTION],
+      category: "All",
+      search: "",
+      sort: "featured"
+    };
+
+    const gridEl = document.getElementById("shoes-grid");
+    const countTextEl = document.getElementById("collection-count-text");
+    const bagCountEl = document.getElementById("bag-count");
+
+    function getCartItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.cart);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCartItems(items) {
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(items));
+    }
+
+    function updateBagCount() {
+      const total = getCartItems().reduce((sum, item) => sum + (item.qty || 1), 0);
+      bagCountEl.textContent = total;
+    }
+
+    function getFilteredShoes() {
+      let list = state.items.filter((shoe) => {
+        const matchCat = state.category === "All" || shoe.category === state.category;
+        const q = state.search.toLowerCase();
+        const matchSearch =
+          !q ||
+          shoe.name.toLowerCase().includes(q) ||
+          shoe.color.toLowerCase().includes(q) ||
+          shoe.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (state.sort === "price-asc") {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (state.sort === "price-desc") {
+        list = [...list].sort((a, b) => b.price - a.price);
+      }
+
+      return list;
+    }
+
+    function renderShoes() {
+      const shoes = getFilteredShoes();
+      countTextEl.textContent = `Showing ${shoes.length} ${shoes.length === 1 ? "shoe" : "shoes"}`;
+
+      if (shoes.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-gray-200">
+            <p class="font-bold text-base">No matching shoes found</p>
+            <p class="text-xs text-gray-500 mt-1">Try another color, shoe name, or category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = shoes
+        .map(
+          (shoe) => `
+          <article class="bg-[#ECE8E1] rounded-2xl p-4 flex flex-col justify-between group hover:shadow-lg transition">
+            <div>
+              <div class="flex items-center justify-between min-h-[24px]">
+                ${
+                  shoe.badge
+                    ? `<span class="${shoe.badgeStyle} text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">${shoe.badge}</span>`
+                    : `<span></span>`
+                }
+                <span class="text-[11px] text-gray-500 font-medium">${shoe.category}</span>
+              </div>
+
+              <a href="${shoe.url}" class="block my-3 overflow-hidden rounded-xl h-44 sm:h-48 bg-stone-200">
+                <img src="${shoe.image}" alt="${shoe.name} in ${shoe.color}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </a>
+
+              <a href="${shoe.url}" class="font-bold uppercase text-sm tracking-wide group-hover:underline block">
+                ${shoe.name}
+              </a>
+              <p class="text-xs text-gray-700 mt-0.5">${shoe.color}</p>
+
+              <div class="flex items-center gap-2 mt-2.5">
+                ${shoe.swatches
+                  .map(
+                    (hex) =>
+                      `<span class="w-3.5 h-3.5 rounded-full border border-black/20 inline-block" style="background-color: ${hex};"></span>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-stone-300/70">
+              <span class="font-bold text-sm">$${shoe.price}</span>
+              <button type="button" data-shoe-id="${shoe.id}" class="quick-add-btn bg-black text-white text-[11px] font-bold uppercase px-3.5 py-1.5 rounded-full hover:bg-stone-800 transition cursor-pointer">
+                + Bag
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".quick-add-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const shoe = state.items.find((s) => s.id === btn.dataset.shoeId);
+          if (!shoe) return;
+
+          const cart = getCartItems();
+          const sku = `${shoe.id}-${shoe.color}-9`;
+          const existing = cart.find((i) => i.sku === sku);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({
+              sku,
+              productId: shoe.id,
+              name: shoe.name.toUpperCase(),
+              color: shoe.color,
+              size: "9",
+              price: shoe.price,
+              qty: 1
+            });
+          }
+          saveCartItems(cart);
+          updateBagCount();
+
+          const prevText = btn.textContent;
+          btn.textContent = "Added";
+          setTimeout(() => {
+            btn.textContent = prevText;
+          }, 800);
+
+          if (typeof sendCartToBackend === "function") {
+            try {
+              await sendCartToBackend({
+                productId: shoe.id,
+                name: shoe.name.toUpperCase(),
+                color: shoe.color,
+                size: "9",
+                price: shoe.price,
+                qty: 1
+              });
+            } catch (err) {
+              console.warn("Cart sync failed:", err.message);
+            }
+          }
+        });
+      });
+    }
+
+    async function syncProductsFromMongo() {
+      if (typeof fetchProducts !== "function") return;
+      try {
+        const docs = await fetchProducts();
+        if (Array.isArray(docs) && docs.length > 0) {
+          state.items = docs.map((doc, idx) => ({
+            id: doc._id || doc.id || `prod-${idx}`,
+            name: doc.name,
+            color: doc.color || "Classic",
+            price: doc.price,
+            category: doc.category || "Runners",
+            badge: doc.badge || "",
+            badgeStyle: "bg-white text-gray-900",
+            url: doc.url || "product-runner-white.html",
+            image: doc.image,
+            swatches: Array.isArray(doc.swatches) && doc.swatches.length ? doc.swatches : ["#1c1917", "#a8a29e"]
+          }));
+          renderShoes();
+        }
+      } catch (err) {
+        console.warn("Using local shoes collection:", err.message);
+      }
+    }
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.category;
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          b.className = "cat-btn bg-[#ECE8E1] text-gray-800 text-xs font-bold uppercase px-4 py-2 rounded-full hover:bg-stone-300 transition cursor-pointer";
+        });
+        btn.className = "cat-btn bg-black text-white text-xs font-bold uppercase px-4 py-2 rounded-full cursor-pointer";
+        renderShoes();
+      });
+    });
+
+    document.getElementById("shoe-search").addEventListener("input", (e) => {
+      state.search = e.target.value.trim();
+      renderShoes();
+    });
+
+    document.getElementById("shoe-sort").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderShoes();
+    });
+
+    updateBagCount();
+    renderShoes();
+    syncProductsFromMongo();
+  </script>
+</body>
+</html>

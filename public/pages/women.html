@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allbirds: Sustainable Women's Shoes</title>
+    <!-- Favicon Icon -->
+    <link rel="icon" type="image/x-icon" href="https://www.allbirds.com/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cdn.allbirds.com/image/upload/v1571355713/icons/favicon-32x32.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f2eeeb;
+            color: #212121;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative antialiased overflow-x-hidden">
+
+    <!-- Top Announcement Bar -->
+    <div id="announcement-bar" class="bg-black text-white text-xs py-2 px-3 sm:px-4 flex justify-between items-center text-center z-50">
+        <button id="prev-announcement" type="button" aria-label="Previous announcement" class="w-6 cursor-pointer opacity-75 hover:opacity-100 shrink-0">&lt;</button>
+        <p id="announcement-text" class="font-light tracking-wide truncate px-2 min-w-0">Free ground shipping on orders over $100</p>
+        <button id="next-announcement" type="button" aria-label="Next announcement" class="w-6 cursor-pointer opacity-75 hover:opacity-100 shrink-0">&gt;</button>
+    </div>
+
+    <!-- Navigation Header -->
+    <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Left: Mobile Hamburger + Brand Logo -->
+            <div class="flex items-center space-x-3">
+                <button id="open-mobile-menu" type="button" aria-label="Open mobile menu" class="md:hidden p-1.5 text-gray-800 hover:text-black cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <a href="index.html" class="text-xl sm:text-2xl font-extrabold italic tracking-tighter whitespace-nowrap">allbirds</a>
+            </div>
+
+            <!-- Desktop Navigation Menu with Full Mega Menu Dropdowns -->
+            <nav class="hidden md:flex space-x-8 text-xs font-bold tracking-widest uppercase h-full items-center">
+                <a href="#" data-quick-filter="new" class="hover:text-gray-600 transition">New Arrivals</a>
+                <a href="#" data-quick-filter="all" class="hover:text-gray-600 transition">Shop All</a>
+
+                <!-- MEN Dropdown Menu -->
+                <div class="relative group h-full flex items-center">
+                    <a href="men.html" class="hover:underline underline-offset-8 decoration-2 py-5">Men</a>
+                    <div class="fixed left-0 top-24 w-full bg-[#f2eeeb] shadow-xl border-t border-gray-200 hidden group-hover:block z-50 transition-all">
+                        <div class="max-w-7xl mx-auto p-8">
+                            <h3 class="text-center font-bold text-sm tracking-wide text-gray-700 mb-6">Men's</h3>
+                            <div class="grid grid-cols-4 gap-8 text-left normal-case">
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider mb-3">Categories</h4>
+                                    <ul class="space-y-2 text-xs text-gray-600">
+                                        <li><a href="men.html" class="hover:underline">New Arrivals</a></li>
+                                        <li><a href="men.html" class="hover:underline">Bestsellers</a></li>
+                                        <li><a href="men.html" class="hover:underline">Leather Alternatives</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider mb-3">Men's Shoes</h4>
+                                    <ul class="space-y-2 text-xs text-gray-600">
+                                        <li><a href="men.html" class="hover:underline">Shop All</a></li>
+                                        <li><a href="men.html" class="hover:underline">Sneakers</a></li>
+                                        <li><a href="men.html" class="hover:underline">Slip Ons</a></li>
+                                        <li><a href="men.html" class="hover:underline">Sandals</a></li>
+                                        <li><a href="men.html" class="hover:underline">Active</a></li>
+                                        <li><a href="men.html" class="hover:underline">All-Weather</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider mb-3">Customer Favorites</h4>
+                                    <ul class="space-y-2 text-xs text-gray-600">
+                                        <li><a href="men.html" class="hover:underline">Runner NZ</a></li>
+                                        <li><a href="men.html" class="hover:underline">Cruiser</a></li>
+                                        <li><a href="men.html" class="hover:underline">Tree Runner NZ</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider mb-3">Apparel & Accessories</h4>
+                                    <ul class="space-y-2 text-xs text-gray-600">
+                                        <li><a href="men.html" class="hover:underline">Socks</a></li>
+                                        <li><a href="men.html" class="hover:underline">Men's Apparel</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WOMEN Dropdown Menu (Active) -->
+                <div class="relative group h-full flex items-center">
+                    <a href="women.html" class="underline underline-offset-8 decoration-2 font-black py-5">Women</a>
+                    <div class="fixed left-0 top-24 w-full bg-[#f2eeeb] shadow-xl border-t border-gray-200 hidden group-hover:block z-50 transition-all">
+                        <div class="max-w-7xl mx-auto p-8">
+                            <h3 class="text-center font-bold text-sm tracking-wide text-gray-700 mb-6">Women's</h3>
+                            <div class="grid grid-cols-4 gap-8 text-left normal-case">
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider mb-3">Categories</h4>
+                                    <ul class="space-y-2 text-xs text-gray-600">
+                                        <li><a href="#" data-quick-filter="new" class="hover:underline">New Arrivals</a></li>
+                                        <li><a href="#" data-quick-filter="all" class="hover:underline">Bestsellers</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider mb-3">Women's Shoes</h4>
+                                    <ul class="space-y-2 text-xs text-gray-600">
+                                        <li><a href="women.html" class="hover:underline">Shop All</a></li>
+                                        <li><a href="#" data-quick-type="Running Shoes" class="hover:underline">Trainers</a></li>
+                                        <li><a href="#" data-quick-type="Everyday Sneakers" class="hover:underline">Sneakers</a></li>
+                                        <li><a href="#" data-quick-type="Flats" class="hover:underline">Flats</a></li>
+                                        <li><a href="#" data-quick-type="Slip Ons" class="hover:underline">Sandals</a></li>
+                                        <li><a href="#" data-quick-type="Slip Ons" class="hover:underline">Slip Ons</a></li>
+                                        <li><a href="#" data-quick-type="Running Shoes" class="hover:underline">Active</a></li>
+                                        <li><a href="#" data-quick-type="Water-Repellent Shoes" class="hover:underline">All-Weather</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider mb-3">Popular Picks</h4>
+                                    <ul class="space-y-2 text-xs text-gray-600">
+                                        <li><a href="women.html" class="hover:underline">Tree Runner NZ</a></li>
+                                        <li><a href="women.html" class="hover:underline">Canvas Cruiser</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-wider mb-3">Apparel & Accessories</h4>
+                                    <ul class="space-y-2 text-xs text-gray-600">
+                                        <li><a href="women.html" class="hover:underline">Socks</a></li>
+                                        <li><a href="women.html" class="hover:underline">Women's Apparel</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Header Utility Icons -->
+            <div class="flex items-center space-x-3 sm:space-x-5 shrink-0">
+                <button id="search-toggle-btn" type="button" aria-label="Search" class="hover:opacity-75 cursor-pointer p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </button>
+                <a href="index.html" aria-label="Account" class="hover:opacity-75 p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </a>
+                <a href="cart.html" aria-label="Shopping Bag" class="hover:opacity-75 relative p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span id="cart-count" class="absolute -top-0.5 -right-1 bg-black text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div id="search-bar-panel" class="hidden border-t border-gray-200 bg-[#f2eeeb] px-3 sm:px-6 lg:px-8 py-3">
+            <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <input
+                    id="women-search-input"
+                    type="search"
+                    placeholder="Search women's shoes by name or color..."
+                    class="w-full bg-white border border-gray-300 rounded-full px-4 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-black"
+                />
+                <button id="reset-search-btn" type="button" class="bg-black text-white text-xs font-bold uppercase px-5 py-2 rounded-full cursor-pointer shrink-0">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 hidden md:hidden" role="dialog" aria-modal="true">
+        <div id="mobile-menu-backdrop" class="absolute inset-0 bg-black/40"></div>
+        <div class="relative bg-white w-[82%] max-w-xs h-full p-6 flex flex-col justify-between shadow-xl">
+            <div>
+                <div class="flex items-center justify-between border-b pb-4 mb-6">
+                    <a href="index.html" class="text-2xl font-extrabold italic tracking-tighter">allbirds</a>
+                    <button id="close-mobile-menu" type="button" aria-label="Close mobile menu" class="text-lg font-bold cursor-pointer p-1">&times;</button>
+                </div>
+                <nav class="flex flex-col space-y-4 text-xs font-bold tracking-widest uppercase">
+                    <a href="women.html" class="border-b pb-2">Women's Shoes</a>
+                    <a href="men.html" class="border-b pb-2">Men's Shoes</a>
+                    <a href="product.html" class="border-b pb-2">Shop All</a>
+                    <a href="index.html" class="border-b pb-2">Home</a>
+                </nav>
+            </div>
+            <div class="pt-4 border-t text-xs text-gray-500">Free ground shipping over $100</div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+
+        <!-- Hero Section with Breadcrumbs -->
+        <section class="relative bg-cover bg-center h-64 sm:h-96 flex items-end pb-6 sm:pb-8 px-4 sm:px-12" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1600&q=80');">
+            <div class="max-w-7xl mx-auto w-full text-white">
+                <nav class="text-xs uppercase tracking-wider mb-2 opacity-90">
+                    <a href="index.html" class="hover:underline">Home</a> / <span class="font-bold">Women's Shoes</span>
+                </nav>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-2">Women's Shoes</h1>
+                <p class="text-xs sm:text-sm max-w-xl font-light leading-relaxed opacity-95">
+                    Lightweight, supportive, and wildly comfortable, our premium women's shoes make any outing feel effortless.
+                </p>
+            </div>
+        </section>
+
+        <!-- Filter & Toggle Bar -->
+        <section id="filter-bar" class="sticky top-16 z-30 bg-[#f2eeeb] border-b border-gray-300 py-3 sm:py-4 px-3 sm:px-8">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+
+                <!-- Filter Toggle Button -->
+                <button id="filterToggleBtn" type="button" class="flex items-center space-x-2 border border-black rounded-full px-4 sm:px-5 py-2 text-xs font-bold uppercase bg-white hover:bg-black hover:text-white transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 010 4m-6 8a2 2 0 100-4m0 4a2 2 0 010-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 010-4m0 4v2m0-6V4"/></svg>
+                    <span id="filterBtnText">FILTER (4 products)</span>
+                </button>
+
+                <!-- Center Gender Switcher Pill -->
+                <div class="flex bg-gray-200/80 p-1 rounded-full text-xs font-bold">
+                    <a href="men.html" class="px-4 sm:px-6 py-2 rounded-full text-gray-700 hover:text-black transition">MEN</a>
+                    <a href="women.html" class="px-4 sm:px-6 py-2 rounded-full bg-black text-white shadow">WOMEN</a>
+                </div>
+
+                <!-- Featured Sort Dropdown -->
+                <div class="relative">
+                    <select id="sort-select" aria-label="Sort products" class="appearance-none bg-transparent border border-black rounded-full pl-4 sm:pl-6 pr-9 py-2 text-xs font-bold uppercase cursor-pointer focus:outline-none">
+                        <option value="featured">FEATURED</option>
+                        <option value="relevant">MOST RELEVANT</option>
+                        <option value="bestselling">BEST SELLING</option>
+                        <option value="az">ALPHABETICALLY, A-Z</option>
+                        <option value="za">ALPHABETICALLY, Z-A</option>
+                        <option value="price-asc">PRICE, LOW TO HIGH</option>
+                        <option value="price-desc">PRICE, HIGH TO LOW</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-700">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Filter Drawer Panel -->
+        <section id="filterDrawer" class="hidden bg-white border-b border-gray-300 shadow-md">
+            <div class="max-w-7xl mx-auto p-4 sm:p-8">
+                <div class="flex items-center justify-between pb-6 border-b border-gray-200 mb-6">
+                    <button id="collapseFilterBtn" type="button" class="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider hover:opacity-75 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        <span id="collapseFilterText">COLLAPSE FILTERS (4 products)</span>
+                    </button>
+                    <button id="clearFiltersBtn" type="button" class="text-xs font-bold uppercase underline hover:text-gray-600 cursor-pointer">
+                        Clear Filters
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-xs">
+
+                    <!-- Size Section -->
+                    <div>
+                        <h4 class="font-bold text-sm uppercase tracking-wider mb-2">SIZE</h4>
+                        <p class="text-gray-500 mb-4 leading-relaxed">Most of our shoes only come in full sizes. If you're a half size, select your nearest whole size too.</p>
+                        <div id="size-filter-group" class="grid grid-cols-4 gap-1.5 text-center font-medium">
+                            <button type="button" data-size="5" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">5</button>
+                            <button type="button" data-size="5.5" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">5.5</button>
+                            <button type="button" data-size="6" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">6</button>
+                            <button type="button" data-size="6.5" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">6.5</button>
+                            <button type="button" data-size="7" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">7</button>
+                            <button type="button" data-size="7.5" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">7.5</button>
+                            <button type="button" data-size="8" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">8</button>
+                            <button type="button" data-size="8.5" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">8.5</button>
+                            <button type="button" data-size="9" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">9</button>
+                            <button type="button" data-size="9.5" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">9.5</button>
+                            <button type="button" data-size="10" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">10</button>
+                            <button type="button" data-size="10.5" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">10.5</button>
+                            <button type="button" data-size="11" class="size-btn border border-gray-300 py-2 hover:border-black rounded cursor-pointer">11</button>
+                            <button type="button" data-size="5" class="size-btn border border-gray-300 p-1 hover:border-black text-[10px] leading-tight rounded cursor-pointer">W4.5<br>M3</button>
+                            <button type="button" data-size="5.5" class="size-btn border border-gray-300 p-1 hover:border-black text-[10px] leading-tight rounded cursor-pointer">W5.5<br>M4</button>
+                            <button type="button" data-size="6.5" class="size-btn border border-gray-300 p-1 hover:border-black text-[10px] leading-tight rounded cursor-pointer">W6.5<br>M5</button>
+                            <button type="button" data-size="7.5" class="size-btn border border-gray-300 p-1 hover:border-black text-[10px] leading-tight rounded cursor-pointer">W7.5<br>M6</button>
+                            <button type="button" data-size="8.5" class="size-btn border border-gray-300 p-1 hover:border-black text-[10px] leading-tight rounded cursor-pointer">W8.5<br>M7</button>
+                            <button type="button" data-size="9.5" class="size-btn border border-gray-300 p-1 hover:border-black text-[10px] leading-tight rounded cursor-pointer">W9.5<br>M8</button>
+                            <button type="button" data-size="10.5" class="size-btn border border-gray-300 p-1 hover:border-black text-[10px] leading-tight rounded cursor-pointer">W10.5<br>M9</button>
+                        </div>
+                    </div>
+
+                    <!-- Color Section -->
+                    <div>
+                        <h4 class="font-bold text-sm uppercase tracking-wider mb-4">COLOR</h4>
+                        <div class="grid grid-cols-2 gap-y-3 gap-x-2 font-medium">
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Black" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-black border border-gray-300 inline-block"></span><span>Black</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Grey" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-gray-500 border border-gray-300 inline-block"></span><span>Grey</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="White" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-white border border-gray-300 inline-block"></span><span>White</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Beige" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-[#f5f5dc] border border-gray-300 inline-block"></span><span>Beige</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Brown" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-[#8b4513] border border-gray-300 inline-block"></span><span>Brown</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Red" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-red-600 border border-gray-300 inline-block"></span><span>Red</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Yellow" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-yellow-400 border border-gray-300 inline-block"></span><span>Yellow</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Green" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-green-600 border border-gray-300 inline-block"></span><span>Green</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Blue" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-blue-500 border border-gray-300 inline-block"></span><span>Blue</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Purple" class="filter-color rounded border-gray-300"><span class="w-4 h-4 rounded-full bg-purple-600 border border-gray-300 inline-block"></span><span>Purple</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Price Section -->
+                    <div>
+                        <h4 class="font-bold text-sm uppercase tracking-wider mb-4">PRICE</h4>
+                        <div class="space-y-3 font-medium">
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="under-75" class="filter-price rounded border-gray-300"><span>Under $75</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="76-100" class="filter-price rounded border-gray-300"><span>$76 - $100</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="101-125" class="filter-price rounded border-gray-300"><span>$101 - $125</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="126-150" class="filter-price rounded border-gray-300"><span>$126 - $150</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="over-150" class="filter-price rounded border-gray-300"><span>Over $150</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Product Type Section -->
+                    <div>
+                        <h4 class="font-bold text-sm uppercase tracking-wider mb-4">PRODUCT TYPE</h4>
+                        <div class="space-y-3 font-medium">
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Everyday Sneakers" class="filter-type rounded border-gray-300"><span>Everyday Sneakers</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Flats" class="filter-type rounded border-gray-300"><span>Flats</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="High Tops" class="filter-type rounded border-gray-300"><span>High Tops</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Hiking Shoes" class="filter-type rounded border-gray-300"><span>Hiking Shoes</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Running Shoes" class="filter-type rounded border-gray-300"><span>Running Shoes</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Slip Ons" class="filter-type rounded border-gray-300"><span>Slip Ons</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Slippers" class="filter-type rounded border-gray-300"><span>Slippers</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Water-Repellent Shoes" class="filter-type rounded border-gray-300"><span>Water-Repellent Shoes</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Material Section -->
+                    <div>
+                        <h4 class="font-bold text-sm uppercase tracking-wider mb-4">MATERIAL</h4>
+                        <div class="space-y-3 font-medium">
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Canvas" class="filter-material rounded border-gray-300"><span>Canvas</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Cotton" class="filter-material rounded border-gray-300"><span>Cotton</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Sugar" class="filter-material rounded border-gray-300"><span>Sugar</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Tree" class="filter-material rounded border-gray-300"><span>Tree</span></label>
+                            <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" value="Wool" class="filter-material rounded border-gray-300"><span>Wool</span></label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div id="women-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8"></div>
+            <div id="empty-filter-state" class="hidden text-center py-12 bg-white rounded-xl mt-4">
+                <p class="text-sm font-bold text-gray-800 mb-3">No women's shoes match your selected filters.</p>
+                <button id="emptyResetBtn" type="button" class="bg-black text-white text-xs font-bold uppercase px-5 py-2 rounded-full cursor-pointer">
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+
+        <!-- FAQ & Information Accordion Section -->
+        <section class="max-w-4xl mx-auto px-4 py-12 sm:py-16">
+            <h2 class="text-center text-xl sm:text-2xl font-bold tracking-widest uppercase mb-4">WOMEN'S SHOES</h2>
+            <p class="text-center text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Explore the sustainable fusion of style and all-day comfort with our women's shoes collection.
+            </p>
+
+            <div class="border-t border-gray-300 divide-y divide-gray-300">
+                <details class="group py-4">
+                    <summary class="flex justify-between items-center font-medium text-sm sm:text-base list-none cursor-pointer">
+                        <span>Do Allbirds run true to size?</span>
+                        <span class="p-1 border border-black rounded-full transition group-open:rotate-180">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </span>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">Yes! Crafted with natural materials like Merino wool and Eucalyptus tree fiber, our footwear is designed for maximum breathability and all-day wearability.</p>
+                </details>
+
+                <details class="group py-4">
+                    <summary class="flex justify-between items-center font-medium text-sm sm:text-base list-none cursor-pointer">
+                        <span>Can Allbirds be worn barefoot?</span>
+                        <span class="p-1 border border-black rounded-full transition group-open:rotate-180">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </span>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">Absolutely. Our soft lining and moisture-wicking insoles make them comfortable with or without socks.</p>
+                </details>
+
+                <details class="group py-4">
+                    <summary class="flex justify-between items-center font-medium text-sm sm:text-base list-none cursor-pointer">
+                        <span>Are Allbirds good for walking all day?</span>
+                        <span class="p-1 border border-black rounded-full transition group-open:rotate-180">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </span>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">Yes, our shoes are specially engineered with supportive, cushioned soles made from sustainable materials to keep your feet comfortable during extended walking.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Feature Cards Section -->
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-gray-100 shadow-sm">
+                    <h3 class="text-xs font-bold tracking-widest uppercase text-gray-800 mb-4">WEAR ALL DAY COMFORT</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Lightweight, bouncy, and wildly comfortable, Allbirds shoes make any outing feel effortless.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-gray-100 shadow-sm">
+                    <h3 class="text-xs font-bold tracking-widest uppercase text-gray-800 mb-4">DESIGNED FOR EVERYDAY WEAR</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Easy-to-wear styles made for daily routines, weekend plans, travel, and everything in between.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-gray-100 shadow-sm">
+                    <h3 class="text-xs font-bold tracking-widest uppercase text-gray-800 mb-4">MATERIALS FROM THE EARTH</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">We replace petroleum-based synthetics with natural alternatives like wool, tree fiber, and sugarcane.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Detailed Dark Footer -->
+    <footer class="bg-[#212121] text-white pt-14 pb-12 px-4 sm:px-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12">
+            <div class="lg:col-span-5 space-y-4">
+                <h3 class="text-xs font-bold tracking-widest uppercase">SUBSCRIBE TO OUR EMAILS</h3>
+                <form id="newsletter-form" class="flex items-center max-w-md bg-white rounded-full p-1 mt-4" novalidate>
+                    <input id="newsletter-email" type="email" placeholder="Email Address" required class="w-full px-4 sm:px-5 py-2 text-xs text-black bg-transparent focus:outline-none min-w-0">
+                    <button type="submit" class="bg-black text-white px-5 sm:px-6 py-2.5 text-xs font-bold uppercase rounded-full hover:bg-gray-800 transition whitespace-nowrap cursor-pointer shrink-0">SIGN UP</button>
+                </form>
+                <p id="newsletter-message" class="text-xs text-gray-300 hidden"></p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs">
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-4 text-gray-200">HELP</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="mailto:help@allbirds.com" class="hover:text-white transition">help@allbirds.com</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQ/Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Returns/Exchanges</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-4 text-gray-200">SHOP</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="men.html" class="hover:text-white transition">Men's Shoes</a></li>
+                        <li><a href="women.html" class="hover:text-white transition">Women's Shoes</a></li>
+                        <li><a href="product.html" class="hover:text-white transition">Shop All</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-4 text-gray-200">COMPANY</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Our Story</a></li>
+                        <li><a href="#" class="hover:text-white transition">Our Materials</a></li>
+                        <li><a href="#" class="hover:text-white transition">Shoe Care</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+            <div class="flex items-center space-x-2">
+                <span>US</span>
+            </div>
+            <p>&copy; AB DNAM LLC 2026 . All Rights Reserved</p>
+            <div class="flex flex-wrap gap-4 text-gray-400">
+                <a href="#" class="hover:underline">Refund policy</a>
+                <a href="#" class="hover:underline">Privacy policy</a>
+                <a href="#" class="hover:underline">Terms of service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MVC Frontend API Client & Page Logic -->
+    <script src="../js/api.js"></script>
+    <script>
+        const STORAGE_KEYS = {
+            cart: "allbirds_cart_items"
+        };
+
+        const ANNOUNCEMENTS = [
+            "Free ground shipping on orders over $100",
+            "New Women's Dasher NZ & Canvas Cruiser — Shop now",
+            "Soft, breathable materials crafted for all-day comfort"
+        ];
+
+        const WOMENS_PRODUCTS = [
+            { id: "women-cruiser-white", name: "WOMEN'S CANVAS CRUISER", color: "Warm White", colorGroup: "White", price: 75, badge: "", image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80", type: "Everyday Sneakers", material: "Canvas", sizes: ["6", "7", "8", "9", "10"], popularity: 86 },
+            { id: "women-cruiser-port", name: "WOMEN'S CANVAS CRUISER", color: "Port", colorGroup: "Red", price: 75, badge: "", image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80", type: "Everyday Sneakers", material: "Canvas", sizes: ["5.5", "6.5", "7.5", "8.5", "9.5"], popularity: 81 },
+            { id: "women-cruiser-seaspray", name: "WOMEN'S CANVAS CRUISER", color: "Sea Spray", colorGroup: "Blue", price: 75, badge: "", image: "https://plus.unsplash.com/premium_photo-1663100769321-9eb8fe5a8e6b?w=1000&auto=format&fit=crop&q=60", type: "Slip Ons", material: "Cotton", sizes: ["6", "7", "8", "9"], popularity: 78 },
+            { id: "women-dasher-blizzard", name: "WOMEN'S DASHER NZ", color: "Blizzard", colorGroup: "White", price: 140, badge: "NEW", image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80", type: "Running Shoes", material: "Tree", sizes: ["5", "6", "7", "8", "9", "10", "11"], popularity: 94 }
+        ];
+
+        const womenState = {
+            announcementIndex: 0,
+            products: [...WOMENS_PRODUCTS],
+            selectedSize: null,
+            colors: new Set(),
+            prices: new Set(),
+            types: new Set(),
+            materials: new Set(),
+            onlyNew: false,
+            searchQuery: "",
+            sortBy: "featured"
+        };
+
+        const announcementText = document.getElementById("announcement-text");
+        const mainHeader = document.getElementById("main-header");
+        const filterBar = document.getElementById("filter-bar");
+        const filterDrawer = document.getElementById("filterDrawer");
+        const filterBtnText = document.getElementById("filterBtnText");
+        const collapseFilterText = document.getElementById("collapseFilterText");
+        const productsGrid = document.getElementById("women-products-grid");
+        const emptyFilterState = document.getElementById("empty-filter-state");
+        const sortSelect = document.getElementById("sort-select");
+        const searchBarPanel = document.getElementById("search-bar-panel");
+        const womenSearchInput = document.getElementById("women-search-input");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const cartCountEl = document.getElementById("cart-count");
+
+        function updateCartBadge() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.cart);
+                const items = raw ? JSON.parse(raw) : [];
+                const total = Array.isArray(items) ? items.reduce((sum, item) => sum + (item.qty || 1), 0) : 0;
+                cartCountEl.textContent = total;
+            } catch {
+                cartCountEl.textContent = 0;
+            }
+        }
+
+        function syncFilterBarSticky() {
+            if (mainHeader && filterBar) {
+                filterBar.style.top = `${mainHeader.offsetHeight}px`;
+            }
+        }
+
+        function setFilterDrawerOpen(open) {
+            filterDrawer.classList.toggle("hidden", !open);
+        }
+
+        function matchesPrice(price, key) {
+            if (key === "under-75") return price < 75;
+            if (key === "76-100") return price >= 76 && price <= 100;
+            if (key === "101-125") return price >= 101 && price <= 125;
+            if (key === "126-150") return price >= 126 && price <= 150;
+            if (key === "over-150") return price > 150;
+            return true;
+        }
+
+        function getFilteredSorted() {
+            const filtered = womenState.products.filter((p) => {
+                if (womenState.onlyNew && !p.badge.toUpperCase().includes("NEW")) return false;
+                if (womenState.selectedSize && !p.sizes.includes(womenState.selectedSize)) return false;
+                if (womenState.colors.size > 0 && !womenState.colors.has(p.colorGroup)) return false;
+                if (womenState.prices.size > 0) {
+                    const ok = Array.from(womenState.prices).some((k) => matchesPrice(p.price, k));
+                    if (!ok) return false;
+                }
+                if (womenState.types.size > 0 && !womenState.types.has(p.type)) return false;
+                if (womenState.materials.size > 0 && !womenState.materials.has(p.material)) return false;
+                if (womenState.searchQuery) {
+                    const q = womenState.searchQuery.toLowerCase();
+                    const hay = `${p.name} ${p.color} ${p.type} ${p.material}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const sorted = [...filtered];
+            if (womenState.sortBy === "price-asc") sorted.sort((a, b) => a.price - b.price);
+            else if (womenState.sortBy === "price-desc") sorted.sort((a, b) => b.price - a.price);
+            else if (womenState.sortBy === "bestselling") sorted.sort((a, b) => b.popularity - a.popularity);
+            else if (womenState.sortBy === "az") sorted.sort((a, b) => a.name.localeCompare(b.name));
+            else if (womenState.sortBy === "za") sorted.sort((a, b) => b.name.localeCompare(a.name));
+            return sorted;
+        }
+
+        function renderProducts() {
+            const list = getFilteredSorted();
+            filterBtnText.textContent = `FILTER (${list.length} products)`;
+            collapseFilterText.textContent = `COLLAPSE FILTERS (${list.length} products)`;
+
+            if (list.length === 0) {
+                productsGrid.innerHTML = "";
+                emptyFilterState.classList.remove("hidden");
+                return;
+            }
+
+            emptyFilterState.classList.add("hidden");
+            productsGrid.innerHTML = list
+                .map(
+                    (product) => `
+                    <article class="group bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="relative overflow-hidden rounded-lg bg-gray-100 aspect-square">
+                                ${product.badge ? `<span class="absolute top-2 left-2 bg-white text-black text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider z-10 shadow-sm">${product.badge}</span>` : ""}
+                                <img src="${product.image}" alt="${product.name} ${product.color}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            </div>
+                            <h3 class="mt-4 text-sm font-bold tracking-wide uppercase">${product.name}</h3>
+                            <p class="text-xs text-gray-500 mt-1">${product.color}</p>
+                        </div>
+                        <p class="mt-3 text-sm font-semibold">$${product.price}</p>
+                    </article>
+                `
+                )
+                .join("");
+        }
+
+        function resetFilters() {
+            womenState.selectedSize = null;
+            womenState.colors.clear();
+            womenState.prices.clear();
+            womenState.types.clear();
+            womenState.materials.clear();
+            womenState.onlyNew = false;
+            womenState.searchQuery = "";
+            womenState.sortBy = "featured";
+
+            womenSearchInput.value = "";
+            sortSelect.value = "featured";
+            document.querySelectorAll(".filter-color, .filter-price, .filter-type, .filter-material").forEach((cb) => {
+                cb.checked = false;
+            });
+            document.querySelectorAll(".size-btn").forEach((btn) => {
+                btn.classList.remove("bg-black", "text-white", "border-black");
+            });
+            renderProducts();
+        }
+
+        async function loadWomensProductsFromMongo() {
+            if (typeof fetchProducts !== "function") return;
+            try {
+                const data = await fetchProducts();
+                const womenDocs = Array.isArray(data)
+                    ? data.filter((doc) => doc.category && doc.category.toLowerCase() === "women")
+                    : [];
+                if (womenDocs.length > 0) {
+                    womenState.products = womenDocs.map((doc, i) => ({
+                        id: doc._id || doc.id || `women-db-${i}`,
+                        name: doc.name,
+                        color: doc.color || "Classic",
+                        colorGroup: doc.colorGroup || "White",
+                        price: doc.price,
+                        badge: doc.badge || "",
+                        image: doc.image,
+                        type: doc.type || "Everyday Sneakers",
+                        material: doc.material || "Canvas",
+                        sizes: Array.isArray(doc.sizes) ? doc.sizes : ["6", "7", "8", "9"],
+                        popularity: doc.popularity || 50
+                    }));
+                    renderProducts();
+                }
+            } catch (err) {
+                console.warn("Using local women's product list:", err.message);
+            }
+        }
+
+        document.getElementById("prev-announcement").addEventListener("click", () => {
+            womenState.announcementIndex = (womenState.announcementIndex - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+            announcementText.textContent = ANNOUNCEMENTS[womenState.announcementIndex];
+        });
+        document.getElementById("next-announcement").addEventListener("click", () => {
+            womenState.announcementIndex = (womenState.announcementIndex + 1) % ANNOUNCEMENTS.length;
+            announcementText.textContent = ANNOUNCEMENTS[womenState.announcementIndex];
+        });
+
+        document.getElementById("open-mobile-menu").addEventListener("click", () => {
+            mobileMenu.classList.remove("hidden");
+            document.body.classList.add("overflow-hidden");
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        }
+        document.getElementById("close-mobile-menu").addEventListener("click", closeMobileMenu);
+        document.getElementById("mobile-menu-backdrop").addEventListener("click", closeMobileMenu);
+
+        document.getElementById("filterToggleBtn").addEventListener("click", () => {
+            setFilterDrawerOpen(filterDrawer.classList.contains("hidden"));
+        });
+        document.getElementById("collapseFilterBtn").addEventListener("click", () => setFilterDrawerOpen(false));
+        document.getElementById("clearFiltersBtn").addEventListener("click", resetFilters);
+        document.getElementById("emptyResetBtn").addEventListener("click", resetFilters);
+
+        document.getElementById("search-toggle-btn").addEventListener("click", () => {
+            searchBarPanel.classList.toggle("hidden");
+            if (!searchBarPanel.classList.contains("hidden")) womenSearchInput.focus();
+        });
+        womenSearchInput.addEventListener("input", (e) => {
+            womenState.searchQuery = e.target.value.trim();
+            renderProducts();
+        });
+        document.getElementById("reset-search-btn").addEventListener("click", () => {
+            womenSearchInput.value = "";
+            womenState.searchQuery = "";
+            renderProducts();
+        });
+
+        document.querySelectorAll(".size-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const sz = btn.dataset.size;
+                if (womenState.selectedSize === sz) {
+                    womenState.selectedSize = null;
+                    btn.classList.remove("bg-black", "text-white", "border-black");
+                } else {
+                    document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("bg-black", "text-white", "border-black"));
+                    womenState.selectedSize = sz;
+                    btn.classList.add("bg-black", "text-white", "border-black");
+                }
+                renderProducts();
+            });
+        });
+
+        document.querySelectorAll(".filter-color").forEach((cb) => {
+            cb.addEventListener("change", () => {
+                cb.checked ? womenState.colors.add(cb.value) : womenState.colors.delete(cb.value);
+                renderProducts();
+            });
+        });
+        document.querySelectorAll(".filter-price").forEach((cb) => {
+            cb.addEventListener("change", () => {
+                cb.checked ? womenState.prices.add(cb.value) : womenState.prices.delete(cb.value);
+                renderProducts();
+            });
+        });
+        document.querySelectorAll(".filter-type").forEach((cb) => {
+            cb.addEventListener("change", () => {
+                cb.checked ? womenState.types.add(cb.value) : womenState.types.delete(cb.value);
+                renderProducts();
+            });
+        });
+        document.querySelectorAll(".filter-material").forEach((cb) => {
+            cb.addEventListener("change", () => {
+                cb.checked ? womenState.materials.add(cb.value) : womenState.materials.delete(cb.value);
+                renderProducts();
+            });
+        });
+
+        document.querySelectorAll("[data-quick-filter='new']").forEach((el) => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                womenState.onlyNew = true;
+                renderProducts();
+            });
+        });
+        document.querySelectorAll("[data-quick-filter='all']").forEach((el) => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                womenState.onlyNew = false;
+                renderProducts();
+            });
+        });
+        document.querySelectorAll("[data-quick-type]").forEach((el) => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                womenState.types.clear();
+                womenState.types.add(el.dataset.quickType);
+                renderProducts();
+            });
+        });
+
+        sortSelect.addEventListener("change", (e) => {
+            womenState.sortBy = e.target.value;
+            renderProducts();
+        });
+
+        document.getElementById("newsletter-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const input = document.getElementById("newsletter-email");
+            const msg = document.getElementById("newsletter-message");
+            const email = input.value.trim();
+            msg.classList.remove("hidden");
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                msg.textContent = "Please enter a valid email address.";
+                msg.className = "text-xs text-rose-400";
+                return;
+            }
+
+            if (typeof subscribeNewsletterBackend === "function") {
+                try {
+                    await subscribeNewsletterBackend(email);
+                } catch {
+                    msg.textContent = "Could not connect to server.";
+                    msg.className = "text-xs text-amber-300";
+                    return;
+                }
+            }
+
+            msg.textContent = `Subscribed ${email} successfully.`;
+            msg.className = "text-xs text-emerald-400";
+            input.value = "";
+        });
+
+        window.addEventListener("resize", syncFilterBarSticky);
+
+        syncFilterBarSticky();
+        updateCartBadge();
+        renderProducts();
+        loadWomensProductsFromMongo();
+    </script>
+</body>
+</html>
