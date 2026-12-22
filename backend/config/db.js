@@ -1,14 +1,13 @@
-// config/db.js
+// backend/config/db.js
 const mongoose = require("mongoose");
 
 const connectDB = async () => {
-  const mongoUri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/allbirds";
-
   try {
-    const conn = await mongoose.connect(mongoUri);
+    const uri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/allbirds";
+    const conn = await mongoose.connect(uri);
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
-    console.error(`MongoDB connection error: ${error.message}`);
+    console.error("MongoDB connection error:", error.message);
     process.exit(1);
   }
 };
